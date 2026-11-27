@@ -35,6 +35,12 @@ public class FPSCameraController : MonoBehaviour
     //--------------------------------
     [Header("이동 설정")] public float _moveSpeed = 5f;
 
+    //  이동 속도 배율 (아이템 효과용, 기본 1배)..
+    private float _speedMultiplier = 1f;
+
+    //  진행 중인 속도 증가 코루틴..
+    private Coroutine _boostRoutine;
+
     //--------------------------------
     //  현재  pitch ( x축 ) 각도..
     private float _pitchAngle = 0f;
@@ -143,8 +149,29 @@ public class FPSCameraController : MonoBehaviour
         right.Normalize();
 
         var moveDir = (forward * v + right * h).normalized;
-        transform.position += moveDir * (_moveSpeed * Time.deltaTime);
+        transform.position += moveDir * (_moveSpeed * _speedMultiplier * Time.deltaTime);
     } // void HandleMovement()
+
+    //--------------------------------
+    //  일정 시간 동안 이동 속도를 배율만큼 증가..
+    //  -   이미 증가 중이면 중첩하지 않고 지속 시간만 새로 갱신..
+    public void Boost_Speed(float multiplier, float duration)
+    {
+        if (_boostRoutine != null)
+            StopCoroutine(_boostRoutine);
+
+        _boostRoutine = StartCoroutine(BoostRoutine(multiplier, duration));
+    } // public void Boost_Speed(float multiplier, float duration)
+
+    private IEnumerator BoostRoutine(float multiplier, float duration)
+    {
+        _speedMultiplier = multiplier;
+
+        yield return new WaitForSeconds(duration);
+
+        _speedMultiplier = 1f;
+        _boostRoutine = null;
+    } // private IEnumerator BoostRoutine(float multiplier, float duration)
 
     //---------------------------------------
     //  마우스 커서 관리..

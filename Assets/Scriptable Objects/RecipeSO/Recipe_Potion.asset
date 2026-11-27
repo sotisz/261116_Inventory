@@ -13,7 +13,9 @@ MonoBehaviour:
   m_Name: Recipe_Potion
   m_EditorClassIdentifier: Assembly-CSharp::Recipe
   _ingredients:
+  - _itemSO: {fileID: 11400000, guid: 5518ffa4facc44c67898f5d6ca556bb9, type: 2}
+    _amount: 3
   - _itemSO: {fileID: 11400000, guid: 60d759b42939d4304845846623e79a82, type: 2}
-    _amount: 1
+    _amount: 4
   _result: {fileID: 11400000, guid: 3c00c5e4aba974f5f8c4939c0747502b, type: 2}
-  _resultAmount: 1
+  _resultAmount: 5

@@ -6310,6 +6310,59 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1604045155}
   m_CullTransparentMesh: 1
+--- !u!1 &1612542713
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1612542715}
+  - component: {fileID: 1612542714}
+  m_Layer: 0
+  m_Name: ItemSpawner
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1612542714
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1612542713}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d3d33aa5359b4306a5c733f3c6b5d8e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ItemSpawner
+  _itemPrefabs:
+  - {fileID: 3442470260783227528, guid: 3452092b1c4a640f3bf62a12e4eaef1a, type: 3}
+  - {fileID: 3442470260783227528, guid: 4597002e42c18422cb8c6a1c121e1ed6, type: 3}
+  _spawnInterval: 1
+  _areaSize: {x: 20, y: 20}
+  _groundMask:
+    serializedVersion: 2
+    m_Bits: 64
+  _heightOffset: 0.5
+--- !u!4 &1612542715
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1612542713}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1618965168
 GameObject:
   m_ObjectHideFlags: 0
@@ -6672,7 +6725,6 @@ GameObject:
   - component: {fileID: 1657731174}
   - component: {fileID: 1657731175}
   - component: {fileID: 1657731176}
-  - component: {fileID: 1657731178}
   - component: {fileID: 1657731179}
   m_Layer: 0
   m_Name: InventoryManager
@@ -6717,14 +6769,6 @@ MonoBehaviour:
   _selectedOpacity: 0.9
   _normalOpacity: 0.6
   _r_Hand: {fileID: 2045653746}
-  _allRecipes:
-  - {fileID: 11400000, guid: 25a7e81f181e14940867a229fe84e084, type: 2}
-  - {fileID: 11400000, guid: f7a135169d31141228af8ca250c15aa4, type: 2}
-  - {fileID: 11400000, guid: e655160ead23a4a4a9f157ba6bbde19b, type: 2}
-  - {fileID: 11400000, guid: 1564d4ab6c2604d328d515d2a476ab43, type: 2}
-  _craftingGrid: {fileID: 1021426929}
-  _craftingBttnPrefab: {fileID: 9058279907236561739, guid: d76d73a9f3a5b4a7bb6a6fb4f063a2a0, type: 3}
-  _recipeUIPrefab: {fileID: 122909759685237861, guid: d9eea242439a64adaa2f6a609031bbbe, type: 3}
   _chestUI: {fileID: 542995694}
   _craftingMenu: {fileID: 1385494963}
 --- !u!114 &1657731176
@@ -6743,20 +6787,6 @@ MonoBehaviour:
   _itemDescIcon: {fileID: 59616744}
   _item_Name: {fileID: 1689382039}
   _item_Desc: {fileID: 1604045157}
---- !u!114 &1657731178
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1657731172}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6e95d33564cf4691a88d75550ca3f0a5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Interactor
-  _interactRange: 3
-  _interactUI: {fileID: 778295633}
 --- !u!114 &1657731179
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7391,10 +7421,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CraftingManager
   _allRecipes:
-  - {fileID: 11400000, guid: f7a135169d31141228af8ca250c15aa4, type: 2}
-  - {fileID: 11400000, guid: 25a7e81f181e14940867a229fe84e084, type: 2}
+  - {fileID: 11400000, guid: ccbf3dfa6e07746d4bc7f67d6e78e9e6, type: 2}
   - {fileID: 11400000, guid: e655160ead23a4a4a9f157ba6bbde19b, type: 2}
-  - {fileID: 11400000, guid: 1564d4ab6c2604d328d515d2a476ab43, type: 2}
   _craftingGrid: {fileID: 1021426929}
   _craftingBttnPrefab: {fileID: 9058279907236561739, guid: d76d73a9f3a5b4a7bb6a6fb4f063a2a0, type: 3}
   _recipeUIPrefab: {fileID: 122909759685237861, guid: d9eea242439a64adaa2f6a609031bbbe, type: 3}
@@ -8134,6 +8162,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Item_Box
       objectReference: {fileID: 0}
+    - target: {fileID: 530621265392400747, guid: b8a9536614f7d4b94bac1daa94ba400a, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3571847899871370919, guid: b8a9536614f7d4b94bac1daa94ba400a, type: 3}
       propertyPath: m_LocalPosition.x
       value: 1.5
@@ -8177,7 +8209,7 @@ PrefabInstance:
     - target: {fileID: 6062309320289268826, guid: b8a9536614f7d4b94bac1daa94ba400a, type: 3}
       propertyPath: _interactUI
       value: 
-      objectReference: {fileID: 778295633}
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -9170,7 +9202,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7711880553727082637, guid: 564fe87ebf91843628a33ba0e9dda0b7, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -1.5
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7711880553727082637, guid: 564fe87ebf91843628a33ba0e9dda0b7, type: 3}
       propertyPath: m_LocalPosition.y
@@ -9178,7 +9210,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7711880553727082637, guid: 564fe87ebf91843628a33ba0e9dda0b7, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 7711880553727082637, guid: 564fe87ebf91843628a33ba0e9dda0b7, type: 3}
       propertyPath: m_LocalRotation.w
@@ -9366,6 +9398,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Item_Gem
       objectReference: {fileID: 0}
+    - target: {fileID: 3442470260783227528, guid: 4597002e42c18422cb8c6a1c121e1ed6, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -9382,6 +9418,10 @@ PrefabInstance:
     - target: {fileID: 4316290250495456698, guid: 53fee7063335d4b45a1f84b235f101d7, type: 3}
       propertyPath: m_Name
       value: Item_Apple
+      objectReference: {fileID: 0}
+    - target: {fileID: 4316290250495456698, guid: 53fee7063335d4b45a1f84b235f101d7, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5111215373103200107, guid: 53fee7063335d4b45a1f84b235f101d7, type: 3}
       propertyPath: m_LocalPosition.x
@@ -9439,6 +9479,10 @@ PrefabInstance:
     - target: {fileID: 530621265392400747, guid: ac05b14a244ec492691180c310540a69, type: 3}
       propertyPath: m_Name
       value: Item_Axe
+      objectReference: {fileID: 0}
+    - target: {fileID: 530621265392400747, guid: ac05b14a244ec492691180c310540a69, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3571847899871370919, guid: ac05b14a244ec492691180c310540a69, type: 3}
       propertyPath: m_LocalPosition.x
@@ -9504,3 +9548,4 @@ SceneRoots:
   - {fileID: 1657731174}
   - {fileID: 568460645}
   - {fileID: 2086789472}
+  - {fileID: 1612542715}

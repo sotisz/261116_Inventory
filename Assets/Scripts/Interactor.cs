@@ -6,7 +6,7 @@ using UnityEngine;
 //      이 인터페이스를 상속 받아서 Interact()를 재정의 해야 함..
 public interface IInteractable
 {
-    void Interact();
+    public void Interact();
 }
 //==============================================================================
 //  상호 작용 클래스..

@@ -34,12 +34,6 @@ public sealed class InventoryManager : MonoBehaviour
 
     private GameObject _current_HandItem;
 
-    [Header("아이템 제작")] public List<Recipe> _allRecipes = new();
-    public Transform _craftingGrid;
-    public GameObject _craftingBttnPrefab;
-
-    public GameObject _recipeUIPrefab;
-
     public Transform _chestUI;
     List<Slot> _chestSlots = new();
 
@@ -358,97 +352,12 @@ public sealed class InventoryManager : MonoBehaviour
         _current_HandItem.transform.localScale *= 1.5f;
     }
 
-    private void Populate_CraftingGrid()
-    {
-        for (var i = _craftingGrid.childCount - 1; i >= 0; --i)
-            Destroy(_craftingGrid.GetChild(i).gameObject);
-
-        foreach (var recipe in _allRecipes)
-        {
-            var bttnObj = Instantiate(_craftingBttnPrefab, _craftingGrid);
-
-            var img = bttnObj.transform.GetChild(0).GetComponent<Image>();
-            img.sprite = recipe._result._icon;
-
-            // 제작 후 생성되는 아이템의 갯수 표시
-            var countText = bttnObj.transform.GetChild(1).GetComponent<TextMeshProUGUI>();
-            countText.text = "x" + recipe._resultAmount;
-
-
-            var bttn = bttnObj.GetComponent<Button>();
-            bttn.interactable = Can_Craft(recipe);
-            bttn.onClick.RemoveAllListeners();
-            bttn.onClick.AddListener(() => Craft(recipe));
-
-            foreach (var ingredient in recipe._ingredients)
-            {
-                var recipeUIIcon = Instantiate(_recipeUIPrefab, bttn.transform.GetChild(2));
-                recipeUIIcon.GetComponent<Image>().sprite = ingredient._itemSO._icon;
-                recipeUIIcon.transform.GetChild(0).GetComponent<TextMeshProUGUI>().text =
-                    "x" + ingredient._amount.ToString();
-            }
-        }
-    }
-
-    public void Craft(Recipe recipe)
-    {
-        if (!Can_Craft(recipe)) return;
-
-        Consume_Ingredients(recipe);
-
-        Add_Item(recipe._result, recipe._resultAmount);
-
-        Populate_CraftingGrid();
-    }
-
-    private void Consume_Ingredients(Recipe recipe)
-    {
-        foreach (var ingredient in recipe._ingredients)
-        {
-            var remaining = ingredient._amount;
-
-            foreach (var slot in _allSlots)
-            {
-                if (!slot.Has_Item()) continue;
-
-                if ((Item_SO)slot._HeldedItem != ingredient._itemSO) continue;
-
-                var take = Mathf.Min(slot._ItemAmount, remaining);
-
-                slot.Set_Item(slot._HeldedItem, slot._ItemAmount - take);
-
-                if (slot._ItemAmount <= 0)
-                    slot.ClearSlot();
-
-                remaining -= take;
-
-                if (remaining <= 0) break;
-            }
-        }
-    }
-
-    public bool Can_Craft(Recipe recipe)
-    {
-        foreach (var ingredient in recipe._ingredients)
-        {
-            var totalFound = 0;
-
-            foreach (var slot in _allSlots)
-                if (slot.Has_Item() &&
-                    (Item_SO)slot._HeldedItem == ingredient._itemSO)
-                    totalFound += slot._ItemAmount;
-            if (totalFound < ingredient._amount)
-                return false;
-        }
-
-        return true;
-    }
-
-    public void Consume_EquippedItem(int amount = 1)
+    // 실제로 소모했으면 true, 소모하지 못했으면 false (호출하는 쪽에서 효과 적용 여부 판단용)
+    public bool Consume_EquippedItem(int amount = 1)
     {
         var equippedSlot = _hotBarSlots[_selectedHotbarIdx];
-        if (!equippedSlot.Has_Item()) return;
-        if (Is_open()) return;
+        if (!equippedSlot.Has_Item()) return false;
+        if (Is_open()) return false;
 
         var newAmount = equippedSlot._ItemAmount - amount;
 
@@ -460,6 +369,7 @@ public sealed class InventoryManager : MonoBehaviour
         
         Handle_EquipHandItem();
         OnInventoryChanged?.Invoke();
+        return true;
     }
     
 }

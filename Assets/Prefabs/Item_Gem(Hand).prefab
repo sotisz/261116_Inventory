@@ -104,7 +104,6 @@ GameObject:
   - component: {fileID: 512496421301243355}
   - component: {fileID: 5480947495185888783}
   - component: {fileID: 4784177760827470545}
-  - component: {fileID: 2722882267771599622}
   m_Layer: 0
   m_Name: Item_Gem(Hand)
   m_TagString: Untagged
@@ -222,30 +221,3 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Item
   _item: {fileID: 11400000, guid: 60d759b42939d4304845846623e79a82, type: 2}
   _amount: 5
---- !u!54 &2722882267771599622
-Rigidbody:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3442470260783227528}
-  serializedVersion: 5
-  m_Mass: 1
-  m_LinearDamping: 0
-  m_AngularDamping: 0.05
-  m_CenterOfMass: {x: 0, y: 0, z: 0}
-  m_InertiaTensor: {x: 1, y: 1, z: 1}
-  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ImplicitCom: 1
-  m_ImplicitTensor: 1
-  m_UseGravity: 1
-  m_IsKinematic: 0
-  m_Interpolate: 0
-  m_Constraints: 0
-  m_CollisionDetection: 0

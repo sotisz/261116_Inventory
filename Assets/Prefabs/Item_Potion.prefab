@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 7145299716734421221}
   - component: {fileID: 8663304879629371385}
   - component: {fileID: 6995729008909127184}
+  - component: {fileID: 1528064991255650535}
   m_Layer: 0
   m_Name: Item_Potion
   m_TagString: Untagged
@@ -130,7 +131,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Item
   _item: {fileID: 11400000, guid: 3c00c5e4aba974f5f8c4939c0747502b, type: 2}
-  _amount: 1
+  _amount: 3
 --- !u!54 &6995729008909127184
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -158,6 +159,19 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &1528064991255650535
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5559728615566629728}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e88c4948b6546019928a07bce48811a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Item_Food
+  _hpIncrease: 3
 --- !u!1 &5877305041017056335
 GameObject:
   m_ObjectHideFlags: 0
