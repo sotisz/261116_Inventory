@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9bf45f1f9ff849f1923bd4df0ddc61be, type: 3}
+  m_Name: Recipe_Apple
+  m_EditorClassIdentifier: Assembly-CSharp::Recipe
+  _ingredients:
+  - _itemSO: {fileID: 11400000, guid: 7712de0962b21436c836503290ee02a6, type: 2}
+    _amount: 2
+  _result: {fileID: 11400000, guid: 2e57a39a9f03f450ea2bb99056c32a93, type: 2}
+  _resultAmount: 5
